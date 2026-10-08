@@ -1118,20 +1118,73 @@
     .vt-search-wrap, .vt-date-wrap { width: 100%; }
 }
 
-/* Impresión */
+/* Impresión Centrada */
 @media print {
-    body * { visibility: hidden; }
-    #ticket-printable-area, #ticket-printable-area * {
-        visibility: visible;
+    @page {
+        size: auto;
+        margin: 10mm auto;
+    }
+    body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    .db-sidebar,
+    .db-topbar,
+    .vt-page,
+    .vt-modal-header,
+    .vt-modal-footer,
+    .vt-modal-close,
+    #modal-nueva-venta,
+    .vt-toast {
+        display: none !important;
+    }
+    .db-shell,
+    .db-main {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        border: none !important;
+    }
+    #modal-detalle-venta {
+        display: flex !important;
+        position: static !important;
+        inset: auto !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: auto !important;
+        background: transparent !important;
+        backdrop-filter: none !important;
+        justify-content: center !important;
+        align-items: flex-start !important;
+        padding: 20px 0 !important;
+        margin: 0 auto !important;
+        box-shadow: none !important;
+    }
+    .vt-modal-dialog {
+        display: block !important;
+        position: static !important;
+        width: 350px !important;
+        max-width: 90% !important;
+        margin: 0 auto !important;
+        padding: 20px !important;
+        box-shadow: none !important;
+        border: 1px dashed #94a3b8 !important;
+        border-radius: 10px !important;
+        background: #ffffff !important;
+        transform: none !important;
     }
     #ticket-printable-area {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        max-width: 320px;
-        margin: 0 auto;
-        padding: 10px;
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        visibility: visible !important;
     }
 }
 </style>
@@ -1355,7 +1408,7 @@ function guardarNuevaVenta(e) {
 }
 
 // ── Modal Detalle de Venta & Impresión ──
-function verDetalleVenta(id) {
+function verDetalleVenta(id, onLoaded) {
     fetch('/ventas/' + id)
         .then(function (res) { return res.json(); })
         .then(function (data) {
@@ -1383,6 +1436,10 @@ function verDetalleVenta(id) {
 
                 document.getElementById('det-items-body').innerHTML = itemsHtml;
                 document.getElementById('modal-detalle-venta').style.display = 'flex';
+
+                if (typeof onLoaded === 'function') {
+                    onLoaded();
+                }
             }
         })
         .catch(function () {
@@ -1396,14 +1453,84 @@ function cerrarModalDetalle(e) {
 }
 
 function imprimirTicketActual() {
-    window.print();
+    var ticketArea = document.getElementById('ticket-printable-area');
+    if (!ticketArea) return;
+
+    var numEl = document.getElementById('det-ticket-num');
+    var ticketNum = numEl ? numEl.textContent.trim() : 'Ticket';
+
+    var printIframe = document.getElementById('vt-print-iframe');
+    if (!printIframe) {
+        printIframe = document.createElement('iframe');
+        printIframe.id = 'vt-print-iframe';
+        printIframe.style.position = 'fixed';
+        printIframe.style.right = '0';
+        printIframe.style.bottom = '0';
+        printIframe.style.width = '0';
+        printIframe.style.height = '0';
+        printIframe.style.border = '0';
+        printIframe.style.opacity = '0';
+        printIframe.style.pointerEvents = 'none';
+        document.body.appendChild(printIframe);
+    }
+
+    var doc = printIframe.contentWindow.document;
+    doc.open();
+    doc.write('<!DOCTYPE html><html><head>' +
+        '<meta charset="UTF-8">' +
+        '<title>Comprobante de Venta ' + ticketNum + ' — Almacén Europa<\/title>' +
+        '<style>' +
+        '* { box-sizing: border-box; margin: 0; padding: 0; } ' +
+        '@page { size: auto; margin: 10mm auto; } ' +
+        'body { ' +
+        '  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; ' +
+        '  background: #ffffff; ' +
+        '  color: #0f172a; ' +
+        '  display: flex; ' +
+        '  justify-content: center; ' +
+        '  align-items: flex-start; ' +
+        '  min-height: 100vh; ' +
+        '  padding: 15px 0; ' +
+        '  margin: 0; ' +
+        '} ' +
+        '.vt-ticket-card { ' +
+        '  width: 350px; ' +
+        '  max-width: 92%; ' +
+        '  margin: 0 auto; ' +
+        '  padding: 24px 22px; ' +
+        '  border: 1px dashed #94a3b8; ' +
+        '  border-radius: 12px; ' +
+        '  background: #ffffff; ' +
+        '} ' +
+        '.vt-ticket-header { text-align: center; border-bottom: 1px dashed #cbd5e1; padding-bottom: 14px; margin-bottom: 14px; } ' +
+        '.vt-ticket-brand { font-size: 1.3rem; font-weight: 800; color: #090d16; } ' +
+        '.vt-ticket-meta { font-family: ui-monospace, monospace; font-size: 1.05rem; font-weight: 700; color: #2563eb; margin: 5px 0; } ' +
+        '.vt-ticket-line { font-size: 0.82rem; color: #475569; margin: 2px 0; } ' +
+        '.vt-ticket-items { margin: 14px 0; } ' +
+        '.vt-ticket-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; } ' +
+        '.vt-ticket-table th { font-size: 0.72rem; text-transform: uppercase; color: #64748b; border-bottom: 1px solid #cbd5e1; padding: 6px 0; text-align: left; } ' +
+        '.vt-ticket-table td { padding: 8px 0; border-bottom: 1px solid #f1f5f9; color: #0f172a; } ' +
+        '.vt-ticket-total-wrap { display: flex; justify-content: space-between; align-items: center; border-top: 1.5px dashed #475569; padding-top: 12px; margin-top: 10px; } ' +
+        '.vt-ticket-total-lbl { font-size: 0.88rem; font-weight: 800; color: #090d16; } ' +
+        '.vt-ticket-total-val { font-size: 1.35rem; font-weight: 900; color: #090d16; font-family: ui-monospace, monospace; } ' +
+        '.vt-ticket-footer { text-align: center; font-size: 0.8rem; color: #64748b; margin-top: 16px; border-top: 1px dashed #e2e8f0; padding-top: 10px; font-style: italic; } ' +
+        '<\/style><\/head><body>' +
+        '<div class="vt-ticket-card">' +
+        ticketArea.innerHTML +
+        '<\/div>' +
+        '<\/body><\/html>');
+    doc.close();
+
+    printIframe.contentWindow.focus();
+    setTimeout(function () {
+        printIframe.contentWindow.print();
+    }, 250);
 }
 
 function imprimirVentaDirecta(id) {
-    verDetalleVenta(id);
-    setTimeout(function () {
-        window.print();
-    }, 600);
+    verDetalleVenta(id, function () {
+        setTimeout(imprimirTicketActual, 200);
+    });
 }
 
 // Cerrar con Escape

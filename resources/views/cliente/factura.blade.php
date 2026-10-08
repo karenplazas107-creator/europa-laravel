@@ -308,6 +308,9 @@
                 background: #ffffff !important;
                 padding: 0 !important;
                 margin: 0 !important;
+                display: flex !important;
+                justify-content: center !important;
+                align-items: flex-start !important;
             }
 
             .pos-toolbar {
@@ -316,15 +319,15 @@
 
             .pos-paper {
                 box-shadow: none !important;
-                max-width: 100% !important;
+                max-width: 380px !important;
                 width: 100% !important;
-                padding: 0 !important;
-                margin: 0 !important;
+                padding: 8px 0 !important;
+                margin: 0 auto !important;
             }
 
             @page {
-                size: 80mm auto;
-                margin: 4mm;
+                size: auto;
+                margin: 6mm auto;
             }
         }
     </style>
