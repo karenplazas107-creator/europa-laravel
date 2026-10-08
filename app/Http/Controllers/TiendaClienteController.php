@@ -264,7 +264,12 @@ class TiendaClienteController extends Controller
             $query->where('estado', $estado);
         }
 
-        $compras = $query->orderBy('ventas', 'desc')->paginate(10)->withQueryString();
+        $perPage = (int) $request->input('per_page', 10);
+        if (! in_array($perPage, [5, 10, 20, 50], true)) {
+            $perPage = 10;
+        }
+
+        $compras = $query->orderBy('ventas', 'desc')->paginate($perPage)->withQueryString();
 
         $totalCompras = Venta::where('usuario', $user->usuario)->count();
         $gastoTotal = (float) (Venta::where('usuario', $user->usuario)->sum('total') ?? 0);
@@ -277,6 +282,7 @@ class TiendaClienteController extends Controller
             'ultimaCompra',
             'search',
             'estado',
+            'perPage',
             'user'
         ));
     }

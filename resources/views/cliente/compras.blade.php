@@ -905,6 +905,558 @@
         }
 
         /* ══════════════════════════════════════════════════════
+           BARRA DE HERRAMIENTAS & CONTROLES DE DATA TABLE
+        ══════════════════════════════════════════════════════ */
+        .cp-toolbar-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-top: 14px;
+            margin-top: 14px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .cp-toolbar-info {
+            font-size: 0.84rem;
+            color: var(--clr-text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cp-toolbar-info strong {
+            color: var(--clr-text-main);
+            font-weight: 700;
+        }
+
+        .cp-toolbar-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .cp-per-page-wrap {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            color: var(--clr-text-muted);
+        }
+
+        .cp-per-page-select {
+            padding: 5px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--clr-border);
+            background: #ffffff;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--clr-text-main);
+            cursor: pointer;
+            outline: none;
+            transition: all 0.15s ease;
+        }
+
+        .cp-per-page-select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .cp-view-toggle {
+            display: inline-flex;
+            align-items: center;
+            background: #f1f5f9;
+            padding: 3px;
+            border-radius: 10px;
+            gap: 2px;
+        }
+
+        .cp-view-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            border: none;
+            background: transparent;
+        }
+
+        .cp-view-btn:hover {
+            color: #1e3a8a;
+        }
+
+        .cp-view-btn.active {
+            background: #ffffff;
+            color: #1e3a8a;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+        }
+
+        /* ══════════════════════════════════════════════════════
+           DATA TABLE MODERNO (COMPACTO & RESPONSIVE)
+        ══════════════════════════════════════════════════════ */
+        .cp-datatable-card {
+            background: #ffffff;
+            border-radius: 18px;
+            border: 1px solid var(--clr-border);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .cp-datatable-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .cp-datatable {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.86rem;
+            text-align: left;
+            min-width: 900px;
+        }
+
+        .cp-datatable thead {
+            background: #f8fafc;
+            border-bottom: 1.5px solid #e2e8f0;
+        }
+
+        .cp-datatable th {
+            padding: 13px 16px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #64748b;
+            white-space: nowrap;
+        }
+
+        .cp-dt-row {
+            border-bottom: 1px solid #f1f5f9;
+            transition: background 0.15s ease;
+            cursor: pointer;
+        }
+
+        .cp-dt-row:hover {
+            background: #f8fbff;
+        }
+
+        .cp-dt-row.is-open {
+            background: #f1f7ff;
+            border-bottom-color: #bfdbfe;
+        }
+
+        .cp-datatable td {
+            padding: 14px 16px;
+            vertical-align: middle;
+            color: #0f172a;
+        }
+
+        .cp-dt-col-toggle {
+            width: 44px;
+            padding-right: 0 !important;
+            text-align: center;
+        }
+
+        .cp-dt-btn-expand {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            background: #f1f5f9;
+            color: #64748b;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .cp-dt-row:hover .cp-dt-btn-expand {
+            background: #e0e7ff;
+            color: #1e3a8a;
+        }
+
+        .cp-dt-row.is-open .cp-dt-btn-expand {
+            background: #1e3a8a;
+            color: #ffffff;
+            transform: rotate(90deg);
+        }
+
+        .cp-dt-order-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .cp-order-badge--sm {
+            padding: 3px 8px;
+            font-size: 0.8rem;
+            border-radius: 6px;
+        }
+
+        .cp-fac-pill--sm {
+            padding: 2px 7px;
+            font-size: 0.72rem;
+            border-radius: 5px;
+        }
+
+        .cp-dt-date {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.3;
+        }
+
+        .cp-dt-date__day {
+            font-weight: 600;
+            color: #0f172a;
+            font-size: 0.85rem;
+        }
+
+        .cp-dt-date__time {
+            font-size: 0.74rem;
+            color: #64748b;
+        }
+
+        .cp-dt-destinatario {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.3;
+            max-width: 170px;
+        }
+
+        .cp-dt-dest-name {
+            font-weight: 600;
+            color: #0f172a;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cp-dt-dest-city {
+            font-size: 0.74rem;
+            color: #64748b;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cp-dt-items-summary {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            max-width: 220px;
+        }
+
+        .cp-dt-items-badge {
+            background: #eff6ff;
+            color: #1d4ed8;
+            font-weight: 700;
+            font-size: 0.72rem;
+            padding: 2px 7px;
+            border-radius: 9999px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .cp-dt-first-prod {
+            font-size: 0.82rem;
+            color: #334155;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cp-dt-more-badge {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #64748b;
+            background: #f1f5f9;
+            padding: 1px 5px;
+            border-radius: 4px;
+            margin-left: 2px;
+        }
+
+        .cp-method-tag--sm {
+            font-size: 0.74rem;
+            padding: 2px 7px;
+            margin: 0;
+            white-space: nowrap;
+        }
+
+        .cp-status-pill--sm {
+            font-size: 0.74rem;
+            padding: 3px 9px;
+            white-space: nowrap;
+        }
+
+        .cp-dt-total {
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #0f172a;
+            white-space: nowrap;
+        }
+
+        /* Acciones rápidas en la tabla */
+        .cp-dt-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            justify-content: center;
+        }
+
+        .cp-dt-btn-act {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: none;
+            transition: all 0.15s ease;
+        }
+
+        .cp-dt-btn-act--view {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+        }
+
+        .cp-dt-btn-act--view:hover {
+            background: #dbeafe;
+            transform: translateY(-1px);
+        }
+
+        .cp-dt-btn-act--print {
+            background: #f8fafc;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+        }
+
+        .cp-dt-btn-act--print:hover {
+            background: #1e3a8a;
+            color: #ffffff;
+            border-color: #1e3a8a;
+            transform: translateY(-1px);
+        }
+
+        /* Fila expandible con detalle completo */
+        .cp-dt-detail-row td {
+            padding: 0 !important;
+            background: #fbfcfe;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .cp-dt-detail-content {
+            padding: 20px 24px;
+            animation: cpFadeDown 0.2s ease;
+        }
+
+        @keyframes cpFadeDown {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cp-dt-detail-grid {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 20px;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 900px) {
+            .cp-dt-detail-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .cp-dt-panel {
+            background: #ffffff;
+            border: 1px solid var(--clr-border);
+            border-radius: 12px;
+            padding: 16px 18px;
+        }
+
+        .cp-dt-panel-title {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 12px;
+        }
+
+        .cp-dt-info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            font-size: 0.83rem;
+        }
+
+        .cp-dt-info-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .cp-dt-info-lbl {
+            color: #64748b;
+            font-weight: 500;
+            flex-shrink: 0;
+        }
+
+        .cp-dt-info-val {
+            font-weight: 600;
+            color: #0f172a;
+            text-align: right;
+            word-break: break-word;
+        }
+
+        /* Subtabla de artículos en el panel expandido */
+        .cp-dt-subtable {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+        }
+
+        .cp-dt-subtable th {
+            padding: 6px 10px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #64748b;
+            border-bottom: 1px solid #e2e8f0;
+            background: transparent;
+        }
+
+        .cp-dt-subtable td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .cp-dt-detail-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 14px;
+            border-top: 1px dashed #cbd5e1;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .cp-dt-detail-total {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: #475569;
+        }
+
+        .cp-dt-detail-total strong {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        /* ══════════════════════════════════════════════════════
+           BARRA DE PAGINACIÓN MODERNA
+        ══════════════════════════════════════════════════════ */
+        .cp-pagination-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding: 16px 20px;
+            background: #ffffff;
+            border: 1px solid var(--clr-border);
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            margin-top: 20px;
+        }
+
+        .cp-pag-info {
+            font-size: 0.84rem;
+            color: var(--clr-text-muted);
+        }
+
+        .cp-pag-info strong {
+            color: var(--clr-text-main);
+            font-weight: 700;
+        }
+
+        /* Normalización de paginador de Laravel */
+        .cp-pagination-bar nav {
+            display: flex;
+            align-items: center;
+        }
+
+        .cp-pagination-bar ul.pagination {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .cp-pagination-bar .page-item .page-link,
+        .cp-pagination-bar nav[role="navigation"] a,
+        .cp-pagination-bar nav[role="navigation"] span {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 34px;
+            height: 34px;
+            padding: 0 10px;
+            border-radius: 8px;
+            border: 1px solid var(--clr-border);
+            background: #ffffff;
+            color: #475569;
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.15s ease;
+        }
+
+        .cp-pagination-bar .page-item.active .page-link,
+        .cp-pagination-bar nav[role="navigation"] span[aria-current="page"] span,
+        .cp-pagination-bar nav[role="navigation"] span[aria-current="page"] {
+            background: #1e3a8a !important;
+            border-color: #1e3a8a !important;
+            color: #ffffff !important;
+            box-shadow: 0 2px 6px rgba(30, 58, 138, 0.25);
+        }
+
+        .cp-pagination-bar .page-item .page-link:hover,
+        .cp-pagination-bar nav[role="navigation"] a:hover {
+            background: #eff6ff;
+            border-color: #93c5fd;
+            color: #1d4ed8;
+        }
+
+        .cp-pagination-bar .page-item.disabled .page-link {
+            opacity: 0.45;
+            pointer-events: none;
+            background: #f8fafc;
+        }
+
+        /* ══════════════════════════════════════════════════════
            ESTADO VACÍO (EMPTY STATE)
         ══════════════════════════════════════════════════════ */
         .cp-empty-state {
@@ -1404,11 +1956,65 @@
                     <span class="cp-pill-dot" style="background:#f59e0b;"></span>
                     Contra Entrega
                 </a>
-                <a href="{{ route('cliente.compras', array_filter(['estado' => 'completado', 'search' => $search])) }}"
+                <a href="{{ route('cliente.compras', array_filter(['estado' => 'completado', 'search' => $search, 'per_page' => $perPage ?? 10])) }}"
                    class="cp-pill {{ $estado === 'completado' ? 'active' : '' }}">
                     <span class="cp-pill-dot" style="background:#0284c7;"></span>
                     Entregados
                 </a>
+            </div>
+
+            <!-- Toolbar de controles de Data Table -->
+            <div class="cp-toolbar-row">
+                <div class="cp-toolbar-info">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="8" y1="6" x2="21" y2="6"></line>
+                        <line x1="8" y1="12" x2="21" y2="12"></line>
+                        <line x1="8" y1="18" x2="21" y2="18"></line>
+                        <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                        <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                        <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                    </svg>
+                    @if($compras->total() > 0)
+                        <span>Mostrando <strong>{{ $compras->firstItem() }}</strong> – <strong>{{ $compras->lastItem() }}</strong> de <strong>{{ $compras->total() }}</strong> compras</span>
+                    @else
+                        <span>0 compras encontradas</span>
+                    @endif
+                </div>
+
+                <div class="cp-toolbar-controls">
+                    <!-- Selector de registros por página -->
+                    <div class="cp-per-page-wrap">
+                        <label for="cp-per-page">Por página:</label>
+                        <select id="cp-per-page" class="cp-per-page-select" onchange="cambiarRegistrosPorPagina(this.value)">
+                            <option value="5" {{ ($perPage ?? 10) == 5 ? 'selected' : '' }}>5</option>
+                            <option value="10" {{ ($perPage ?? 10) == 10 ? 'selected' : '' }}>10</option>
+                            <option value="20" {{ ($perPage ?? 10) == 20 ? 'selected' : '' }}>20</option>
+                            <option value="50" {{ ($perPage ?? 10) == 50 ? 'selected' : '' }}>50</option>
+                        </select>
+                    </div>
+
+                    <!-- Conmutador de vista: Tabla / Tarjetas -->
+                    <div class="cp-view-toggle">
+                        <button type="button" id="btn-view-table" class="cp-view-btn active" onclick="cambiarVista('table')" title="Vista Tabla (Data Table compacta)">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                                <line x1="3" y1="9" x2="21" y2="9"></line>
+                                <line x1="3" y1="15" x2="21" y2="15"></line>
+                                <line x1="9" y1="3" x2="9" y2="21"></line>
+                            </svg>
+                            <span>Tabla</span>
+                        </button>
+                        <button type="button" id="btn-view-cards" class="cp-view-btn" onclick="cambiarVista('cards')" title="Vista Tarjetas detalladas">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="14" width="7" height="7"></rect>
+                                <rect x="3" y="14" width="7" height="7"></rect>
+                            </svg>
+                            <span>Tarjetas</span>
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -1445,7 +2051,231 @@
                 </a>
             </div>
         @else
-            <div class="cp-orders-list">
+            <!-- ══════════════════════════════════════════════════
+                 VISTA 1: DATA TABLE MODERNO (POR DEFECTO - SIN REGUERO)
+            ══════════════════════════════════════════════════ -->
+            <div class="cp-datatable-card" id="cp-view-table">
+                <div class="cp-datatable-wrapper">
+                    <table class="cp-datatable">
+                        <thead>
+                            <tr>
+                                <th style="width: 44px; text-align: center;"></th>
+                                <th>Pedido / Factura</th>
+                                <th>Fecha &amp; Hora</th>
+                                <th>Destinatario / Ubicación</th>
+                                <th>Artículos</th>
+                                <th>Método de Pago</th>
+                                <th>Estado</th>
+                                <th style="text-align: right;">Total</th>
+                                <th style="text-align: center; width: 110px;">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cp-table-body">
+                            @foreach($compras as $compra)
+                                @php
+                                    $pillClass = match($compra->estado) {
+                                        'pagado' => 'cp-status-pill--pagado',
+                                        'pendiente_entrega' => 'cp-status-pill--pendiente',
+                                        default => 'cp-status-pill--entregado'
+                                    };
+                                    $primerItem = $compra->detalles->first();
+                                    $totalItems = $compra->detalles->sum('cantidad');
+                                    $itemsCount = $compra->detalles->count();
+                                @endphp
+
+                                <!-- Fila principal compacta -->
+                                <tr class="cp-dt-row" id="dt-row-{{ $compra->ventas }}" onclick="toggleFilaDetalle({{ $compra->ventas }}, event)" title="Clic para expandir o contraer detalles del pedido">
+                                    <td class="cp-dt-col-toggle">
+                                        <button type="button" class="cp-dt-btn-expand" id="dt-btn-expand-{{ $compra->ventas }}" aria-label="Ver desglose">
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                                <polyline points="9 18 15 12 9 6"></polyline>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <div class="cp-dt-order-meta">
+                                            <span class="cp-order-badge cp-order-badge--sm">Pedido {{ $compra->numero_venta }}</span>
+                                            <span class="cp-fac-pill cp-fac-pill--sm">{{ $compra->numero_factura }}</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="cp-dt-date">
+                                            <span class="cp-dt-date__day">{{ $compra->fecha_formateada }}</span>
+                                            <span class="cp-dt-date__time">{{ $compra->hora_formateada }}</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="cp-dt-destinatario">
+                                            <span class="cp-dt-dest-name">{{ $compra->usuarioObj->nombre ?? 'Cliente' }} {{ $compra->usuarioObj->apellido ?? '' }}</span>
+                                            <span class="cp-dt-dest-city">{{ $compra->ciudad ? ($compra->ciudad . ', ' . $compra->departamento) : 'Neiva, Huila' }}</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="cp-dt-items-summary">
+                                            <span class="cp-dt-items-badge">
+                                                {{ $totalItems }} {{ $totalItems === 1 ? 'ud' : 'uds' }}
+                                            </span>
+                                            <span class="cp-dt-first-prod" title="{{ $primerItem?->productoObj?->nombre }}">
+                                                {{ Str::limit($primerItem?->productoObj?->nombre ?? 'Producto', 24) }}
+                                                @if($itemsCount > 1)
+                                                    <span class="cp-dt-more-badge">+{{ $itemsCount - 1 }}</span>
+                                                @endif
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="cp-method-tag cp-method-tag--sm">
+                                            {{ $compra->metodo_pago }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="cp-status-pill cp-status-pill--sm {{ $pillClass }}">
+                                            <span class="cp-status-pill-dot"></span>
+                                            {{ $compra->estado_etiqueta }}
+                                        </span>
+                                    </td>
+                                    <td style="text-align: right;">
+                                        <span class="cp-dt-total">${{ number_format($compra->total, 0, ',', '.') }}</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <div class="cp-dt-actions" onclick="event.stopPropagation()">
+                                            <!-- Ver Factura POS -->
+                                            <button type="button" class="cp-dt-btn-act cp-dt-btn-act--view" onclick="verFacturaPos({{ $compra->ventas }})" title="Ver Factura POS en pantalla">
+                                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                                </svg>
+                                            </button>
+                                            <!-- Imprimir Factura POS -->
+                                            <button type="button" class="cp-dt-btn-act cp-dt-btn-act--print" onclick="imprimirFacturaPosDirecto({{ $compra->ventas }})" title="Imprimir Tirilla POS directamente">
+                                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                                                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                                                    <rect x="6" y="14" width="12" height="8"></rect>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <!-- Fila Expandible con Detalle Completo bajo demanda -->
+                                <tr class="cp-dt-detail-row" id="dt-detail-{{ $compra->ventas }}" style="display: none;">
+                                    <td colspan="9">
+                                        <div class="cp-dt-detail-content">
+                                            <div class="cp-dt-detail-grid">
+                                                <!-- Columna 1: Datos de Entrega & Contacto -->
+                                                <div class="cp-dt-panel">
+                                                    <div class="cp-dt-panel-title">
+                                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                                            <rect x="1" y="3" width="15" height="13" rx="1"></rect>
+                                                            <path d="M16 8h4l3 5v3h-7V8z"></path>
+                                                            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                                                            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                                                        </svg>
+                                                        <span>Entrega &amp; Destinatario</span>
+                                                    </div>
+                                                    <div class="cp-dt-info-list">
+                                                        <div class="cp-dt-info-row">
+                                                            <span class="cp-dt-info-lbl">Destinatario:</span>
+                                                            <span class="cp-dt-info-val">{{ $compra->usuarioObj->nombre ?? 'Cliente' }} {{ $compra->usuarioObj->apellido ?? '' }}</span>
+                                                        </div>
+                                                        <div class="cp-dt-info-row">
+                                                            <span class="cp-dt-info-lbl">Dirección:</span>
+                                                            <span class="cp-dt-info-val">{{ $compra->direccion_envio ?: 'Dirección principal registrada' }} ({{ $compra->ciudad ? ($compra->ciudad . ', ' . $compra->departamento) : 'Neiva, Huila' }})</span>
+                                                        </div>
+                                                        <div class="cp-dt-info-row">
+                                                            <span class="cp-dt-info-lbl">Contacto:</span>
+                                                            <span class="cp-dt-info-val">{{ $compra->telefono ?: ($compra->usuarioObj->movil ?? '—') }}</span>
+                                                        </div>
+                                                        <div class="cp-dt-info-row">
+                                                            <span class="cp-dt-info-lbl">Método de pago:</span>
+                                                            <span class="cp-dt-info-val" style="color: #1e3a8a;">{{ $compra->metodo_pago }}</span>
+                                                        </div>
+                                                        @if($compra->notas)
+                                                            <div class="cp-dt-info-row">
+                                                                <span class="cp-dt-info-lbl">Nota / Cupón:</span>
+                                                                <span class="cp-dt-info-val" style="color: #475569;">{{ $compra->notas }}</span>
+                                                            </div>
+                                                        @endif
+                                                    </div>
+                                                </div>
+
+                                                <!-- Columna 2: Tabla de Artículos del Pedido -->
+                                                <div class="cp-dt-panel">
+                                                    <div class="cp-dt-panel-title">
+                                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                                                        </svg>
+                                                        <span>Artículos del Pedido ({{ $totalItems }} {{ $totalItems === 1 ? 'unidad' : 'unidades' }})</span>
+                                                    </div>
+                                                    <table class="cp-dt-subtable">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>Cant.</th>
+                                                                <th>Artículo</th>
+                                                                <th>Precio unit.</th>
+                                                                <th style="text-align: right;">Subtotal</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            @foreach($compra->detalles as $det)
+                                                                @php
+                                                                    $sub = $det->cantidad * $det->precio;
+                                                                @endphp
+                                                                <tr>
+                                                                    <td style="font-weight: 700; color: #1d4ed8;">{{ $det->cantidad }}x</td>
+                                                                    <td>
+                                                                        <div style="font-weight: 600; color: #0f172a;">{{ $det->productoObj->nombre ?? 'Producto Almacén Europa' }}</div>
+                                                                        <div style="font-size: 0.72rem; color: #64748b;">{{ $det->productoObj->categoriaObj->nombre ?? 'General' }}</div>
+                                                                    </td>
+                                                                    <td style="color: #64748b;">${{ number_format($det->precio, 0, ',', '.') }}</td>
+                                                                    <td style="text-align: right; font-weight: 700; color: #0f172a;">${{ number_format($sub, 0, ',', '.') }}</td>
+                                                                </tr>
+                                                            @endforeach
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+
+                                            <!-- Pie del desglose -->
+                                            <div class="cp-dt-detail-footer">
+                                                <div class="cp-dt-detail-total">
+                                                    <span>Total Cancelado:</span>
+                                                    <strong>${{ number_format($compra->total, 0, ',', '.') }}</strong>
+                                                </div>
+                                                <div style="display: flex; gap: 8px;">
+                                                    <button type="button" class="cp-btn-action cp-btn-action--outline" onclick="verFacturaPos({{ $compra->ventas }})">
+                                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                                            <polyline points="14 2 14 8 20 8"></polyline>
+                                                        </svg>
+                                                        <span>Ver Factura POS</span>
+                                                    </button>
+                                                    <button type="button" class="cp-btn-action cp-btn-action--filled" onclick="imprimirFacturaPosDirecto({{ $compra->ventas }})">
+                                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                                            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                                                            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                                                            <rect x="6" y="14" width="12" height="8"></rect>
+                                                        </svg>
+                                                        <span>Imprimir Factura POS</span>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════════════════════════════
+                 VISTA 2: TARJETAS DETALLADAS (ALTERNATIVA CONMUTABLE)
+            ══════════════════════════════════════════════════ -->
+            <div class="cp-orders-list" id="cp-view-cards" style="display: none;">
                 @foreach($compras as $compra)
                     <article class="cp-order-card" id="pedido-{{ $compra->ventas }}">
                         <!-- Header de la compra -->
@@ -1652,9 +2482,16 @@
                         </div>
                     </article>
                 @endforeach
+            </div>
 
-                <!-- Paginación con estilo integrado -->
-                <div style="margin-top: 16px;">
+            <!-- ══════════════════════════════════════════════════
+                 BARRA DE PAGINACIÓN MODERNA & CONTADOR DE REGISTROS
+            ══════════════════════════════════════════════════ -->
+            <div class="cp-pagination-bar">
+                <div class="cp-pag-info">
+                    Mostrando del <strong>{{ $compras->firstItem() ?? 0 }}</strong> al <strong>{{ $compras->lastItem() ?? 0 }}</strong> de <strong>{{ $compras->total() }}</strong> compras registradas
+                </div>
+                <div class="cp-pagination-links">
                     {{ $compras->links() }}
                 </div>
             </div>
@@ -1944,6 +2781,86 @@
                 cerrarModalDetalle();
             }
         });
+
+        /* ── Control de DataTable & Vistas ── */
+        function toggleFilaDetalle(id, e) {
+            if (e && (e.target.closest('button') || e.target.closest('a') || e.target.closest('.cp-dt-actions'))) {
+                return;
+            }
+            const rowEl = document.getElementById('dt-row-' + id);
+            const detailEl = document.getElementById('dt-detail-' + id);
+            if (!detailEl) return;
+
+            const isVisible = detailEl.style.display !== 'none';
+            if (isVisible) {
+                detailEl.style.display = 'none';
+                rowEl?.classList.remove('is-open');
+            } else {
+                detailEl.style.display = 'table-row';
+                rowEl?.classList.add('is-open');
+            }
+        }
+
+        function cambiarVista(vista) {
+            const tableEl = document.getElementById('cp-view-table');
+            const cardsEl = document.getElementById('cp-view-cards');
+            const btnTable = document.getElementById('btn-view-table');
+            const btnCards = document.getElementById('btn-view-cards');
+
+            if (vista === 'cards') {
+                if (tableEl) tableEl.style.display = 'none';
+                if (cardsEl) cardsEl.style.display = 'flex';
+                btnTable?.classList.remove('active');
+                btnCards?.classList.add('active');
+                localStorage.setItem('cp_pref_view', 'cards');
+            } else {
+                if (tableEl) tableEl.style.display = 'block';
+                if (cardsEl) cardsEl.style.display = 'none';
+                btnTable?.classList.add('active');
+                btnCards?.classList.remove('active');
+                localStorage.setItem('cp_pref_view', 'table');
+            }
+        }
+
+        function cambiarRegistrosPorPagina(val) {
+            const url = new URL(window.location.href);
+            url.searchParams.set('per_page', val);
+            url.searchParams.set('page', '1');
+            window.location.href = url.toString();
+        }
+
+        // Búsqueda en vivo opcional sobre la tabla
+        (function() {
+            const searchInput = document.querySelector('.cp-search-input');
+            if (searchInput) {
+                searchInput.addEventListener('input', function() {
+                    const q = this.value.toLowerCase().trim();
+                    const rows = document.querySelectorAll('.cp-dt-row');
+                    rows.forEach(function(row) {
+                        const text = row.textContent.toLowerCase();
+                        const id = row.id.replace('dt-row-', '');
+                        const detailRow = document.getElementById('dt-detail-' + id);
+                        if (q === '' || text.indexOf(q) !== -1) {
+                            row.style.display = '';
+                        } else {
+                            row.style.display = 'none';
+                            if (detailRow) detailRow.style.display = 'none';
+                            row.classList.remove('is-open');
+                        }
+                    });
+                });
+            }
+
+            // Restaurar preferencia guardada
+            try {
+                const pref = localStorage.getItem('cp_pref_view');
+                if (pref === 'cards') {
+                    cambiarVista('cards');
+                } else {
+                    cambiarVista('table');
+                }
+            } catch (err) {}
+        })();
     </script>
 
 </body>

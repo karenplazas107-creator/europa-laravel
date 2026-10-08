@@ -155,14 +155,14 @@
                                     @endif
                                 </div>
                                 <div>
-                                    <div class="pr-prod-nombre">{{ $producto->nombre }}</div>
+                                    <div class="pr-prod-nombre">{{ $producto->nombres }}</div>
                                     <div class="pr-prod-desc">{{ Str::limit($producto->descripcion, 45) }}</div>
                                 </div>
                             </div>
                         </td>
                         {{-- Categoría --}}
                         <td>
-                            @if($producto->categoriaObj)
+                            @if($producto->categorias)
                                 <span class="pr-badge-cat">{{ $producto->categoriaObj->nombre }}</span>
                             @else
                                 <span class="pr-dash">—</span>
@@ -171,13 +171,13 @@
                         {{-- Código de barras --}}
                         <td class="pr-td-mono">{{ $producto->codigo_barras ?? '—' }}</td>
                         {{-- Precios --}}
-                        <td class="pr-td-precio">${{ number_format($producto->precio_compra, 2) }}</td>
-                        <td class="pr-td-precio pr-td-precio--venta">${{ number_format($producto->precio_venta, 2) }}</td>
+                        <td class="pr-td-precio">${{ number_format($producto->valor_compra, 2) }}</td>
+                        <td class="pr-td-precio pr-td-precio--venta">${{ number_format($producto->valor_venta, 2) }}</td>
                         {{-- Stock --}}
                         <td>
                             <div class="pr-stock-wrap">
                                 @php
-                                    $est = $producto->estado_stock;
+                                    $est = $producto->stock;
                                     $cls = match($est) {
                                         'sin_stock' => 'pr-stock--red',
                                         'bajo'      => 'pr-stock--amber',
